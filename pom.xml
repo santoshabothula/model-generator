@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.0.6</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+
+	<groupId>com.open.api.generator</groupId>
+	<artifactId>model-generator</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+
+	<properties>
+		<java.version>17</java.version>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>3.0.2</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>default-compile</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+					<execution>
+						<id>default-testCompile</id>
+						<phase>test-compile</phase>
+						<goals>
+							<goal>testCompile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+
+			<plugin>
+				<groupId>org.openapitools</groupId>
+				<artifactId>openapi-generator-maven-plugin</artifactId>
+				<version>7.5.0</version>
+				<executions>
+					<execution>
+						<id>cyberwrite-insurers-apis</id>
+						<phase>generate-sources</phase>
+						<goals><goal>generate</goal></goals>
+						<configuration>
+							<inputSpec>${project.basedir}/src/main/resources/openapi/cyberwrite/apis.yml</inputSpec>
+							<generatorName>spring</generatorName>
+							<output>${project.build.directory}/generated-sources</output>
+							<templateDirectory>${project.basedir}/src/main/resources/openapi/templates</templateDirectory>
+							<skipValidateSpec>true</skipValidateSpec>
+							<configOptions>
+								<useSpringBoot3>true</useSpringBoot3>
+								<useJakartaEe>true</useJakartaEe>
+								<interfaceOnly>true</interfaceOnly>
+								<useLombok>true</useLombok>
+								<useJackson>true</useJackson>
+								<serializationLibrary>jackson</serializationLibrary>
+								<modelPackage>com.sg.cyberhub.model.cyberwrite.insurers</modelPackage>
+							</configOptions>
+						</configuration>
+					</execution>
+
+					<execution>
+						<id>Cybercube-FinancialLoss-apis</id>
+						<phase>generate-sources</phase>
+						<goals><goal>generate</goal></goals>
+						<configuration>
+							<inputSpec>${project.basedir}/src/main/resources/openapi/cybercube/Cybercube_FinancialLoss.json</inputSpec>
+							<generatorName>spring</generatorName>
+							<output>${project.build.directory}/generated-sources</output>
+							<templateDirectory>${project.basedir}/src/main/resources/openapi/templates</templateDirectory>
+							<skipValidateSpec>true</skipValidateSpec>
+							<configOptions>
+								<useSpringBoot3>true</useSpringBoot3>
+								<useJakartaEe>true</useJakartaEe>
+								<interfaceOnly>true</interfaceOnly>
+								<useLombok>true</useLombok>
+								<useJackson>true</useJackson>
+								<serializationLibrary>jackson</serializationLibrary>
+								<modelPackage>com.sg.cyberhub.model.cybercube.fl</modelPackage>
+							</configOptions>
+						</configuration>
+					</execution>
+
+					<execution>
+						<id>Cybercube-Risk-apis</id>
+						<phase>generate-sources</phase>
+						<goals><goal>generate</goal></goals>
+						<configuration>
+							<inputSpec>${project.basedir}/src/main/resources/openapi/cybercube/Cybercube_Risk.json</inputSpec>
+							<generatorName>spring</generatorName>
+							<output>${project.build.directory}/generated-sources</output>
+							<templateDirectory>${project.basedir}/src/main/resources/openapi/templates</templateDirectory>
+							<skipValidateSpec>true</skipValidateSpec>
+							<configOptions>
+								<useSpringBoot3>true</useSpringBoot3>
+								<useJakartaEe>true</useJakartaEe>
+								<interfaceOnly>true</interfaceOnly>
+								<useLombok>true</useLombok>
+								<useJackson>true</useJackson>
+								<serializationLibrary>jackson</serializationLibrary>
+								<modelPackage>com.sg.cyberhub.model.cybercube.risk</modelPackage>
+							</configOptions>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>exec-maven-plugin</artifactId>
+				<version>3.3.0</version>
+				<executions>
+<!--					<execution>-->
+<!--						<id>post-process-dtos</id>-->
+<!--						<phase>process-classes</phase>-->
+<!--						<goals><goal>java</goal></goals>-->
+<!--						<configuration>-->
+<!--							<includeProjectDependencies>true</includeProjectDependencies>-->
+<!--							<mainClass>com.sg.cyberhub.config.DtoPostProcessor</mainClass>-->
+<!--						</configuration>-->
+<!--					</execution>-->
+					<execution>
+						<id>replace-empty-openapi-classes</id>
+						<phase>process-classes</phase>
+						<goals><goal>java</goal></goals>
+						<configuration>
+							<includeProjectDependencies>true</includeProjectDependencies>
+							<mainClass>com.sg.cyberhub.model.OpenApiEmptyClassProcessor</mainClass>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-antrun-plugin</artifactId>
+				<version>3.1.0</version>
+				<executions>
+					<execution>
+						<id>fix-openapi-models</id>
+						<phase>generate-sources</phase>
+						<configuration>
+							<target>
+								<replaceregexp match="private\s+Integer\s+" replace="private Number " flags="g">
+									<fileset dir="${project.build.directory}/generated-sources/src/main/java/com/sg/cyberhub/model">
+										<include name="**/*.java"/>
+									</fileset>
+								</replaceregexp>
+							</target>
+						</configuration>
+						<goals><goal>run</goal></goals>
+					</execution>
+				</executions>
+			</plugin>
+
+
+		</plugins>
+	</build>
+
+</project>
